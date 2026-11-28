@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LENLUN – Cà phê & Trà</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600&family=Baloo+2:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#9e1b2f;--red-d:#6f1121;--gold:#c8a15a;--ink:#241816;--bg:#fbf7f1;--card:#fff;--line:#eadfd0;--muted:#7b6b63;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#f4ebe3;--bg:#171110;--card:#241b19;--line:#3b2e2a;--muted:#b5a49b;color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#f4ebe3;--bg:#171110;--card:#241b19;--line:#3b2e2a;--muted:#b5a49b;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--red-d);z-index:30}
+h1,h2,.logo{font-family:"Playfair Display",Georgia,serif}
+header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20;transition:background .3s,box-shadow .3s}
+header.solid{background:var(--red-d);box-shadow:0 2px 16px rgba(0,0,0,.25)}
+.bar{max-width:1240px;margin:auto;display:flex;align-items:center;gap:28px;padding:14px 24px;color:#fff}
+.logo{font-size:24px;font-weight:700;letter-spacing:1px}
+nav{display:flex;flex-wrap:wrap;gap:6px 24px;flex:1;overflow:visible}
+@media (max-width:760px){.bar{flex-wrap:wrap;row-gap:6px}nav{order:3;flex-basis:100%;justify-content:center;gap:4px 16px}nav a{font-size:13.5px}body.sub main,body.sub .sec{padding-top:150px}.hero .in{padding-top:130px}}
+nav a{color:#fff;text-decoration:none;font-size:14.5px;white-space:nowrap;opacity:.88;padding:4px 0;border-bottom:2px solid transparent;transition:.2s}
+nav a:hover,nav a.on{opacity:1;border-color:var(--gold)}
+.cartbtn{background:var(--gold);color:#2b1a05;border:0;border-radius:999px;padding:9px 18px;font:600 14px inherit;font-family:inherit;cursor:pointer;transition:transform .2s}
+.cartbtn:hover{transform:translateY(-2px)}.cartbtn.pop{animation:pop .4s}
+@keyframes pop{40%{transform:scale(1.15)}}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{position:relative;height:min(88vh,720px);min-height:480px;overflow:hidden;display:flex;align-items:flex-end;color:#fff;background:#2a1612}
+.hero .ph{position:absolute;inset:-4%;background:center/cover;animation:kb 18s ease-in-out infinite alternate;will-change:transform}
+@keyframes kb{to{transform:scale(1.1) translate(-1.5%,-1%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,8,6,.55),rgba(20,8,6,.15) 40%,rgba(20,8,6,.8))}
+.hero .in{position:relative;z-index:2;max-width:1240px;width:100%;margin:auto;padding:0 24px 64px}
+.hero h1{font-size:clamp(34px,6vw,68px);line-height:1.08;margin:0 0 14px;max-width:760px}
+.hero p{max-width:480px;margin:0 0 24px;font-size:17px;opacity:.92}
+.cta{display:inline-block;background:var(--gold);color:#2b1a05;text-decoration:none;font-weight:600;padding:13px 28px;border-radius:999px;transition:.25s}
+.cta:hover{background:#fff;transform:translateY(-2px)}
+.upl{position:absolute;right:20px;bottom:20px;z-index:3;background:rgba(0,0,0,.45);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 14px;font:13px inherit;font-family:inherit;cursor:pointer;backdrop-filter:blur(6px)}
+.perks{background:var(--red-d);color:#f3dede}
+.perks div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;justify-content:space-around;gap:10px 30px;padding:16px 24px;font-size:14px}
+main{max-width:1240px;margin:auto;padding:64px 24px 80px}
+.head{text-align:center;margin-bottom:30px}
+.head h2{font-size:clamp(28px,4vw,42px);margin:0 0 6px}
+.head p{color:var(--muted);margin:0}
+.tools{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin-bottom:30px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{border:0;background:transparent;color:var(--muted);padding:9px 18px;border-radius:999px;cursor:pointer;font:500 14.5px inherit;font-family:inherit;transition:.2s}
+.tab:hover{color:var(--ink)}.tab.on{background:var(--red);color:#fff}
+.search{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 18px;font:14px inherit;font-family:inherit;min-width:220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px}
+.card{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(40,20,10,.08);display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s;opacity:0;transform:translateY(24px)}
+.card.in{opacity:1;transform:none}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(40,20,10,.18)}
+.pic{position:relative;aspect-ratio:4/4.4;overflow:hidden;background:linear-gradient(110deg,#e9ddd0 30%,#f4ebe0 50%,#e9ddd0 70%);background-size:200% 100%;animation:sh 1.6s linear infinite}
+.pic.has{animation:none;background:#222}
+@keyframes sh{to{background-position:-200% 0}}
+.pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card:hover .pic img{transform:scale(1.09)}
+.tag{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font-size:12px;padding:3px 10px;border-radius:999px;z-index:2}
+.up{position:absolute;inset:auto 10px 10px auto;z-index:2;background:rgba(255,255,255,.92);color:#2b1a05;border:0;border-radius:999px;padding:6px 12px;font:12px inherit;font-family:inherit;cursor:pointer;opacity:.0;transition:.25s}
+.pic:not(.has) .up,.card:hover .up,.up:focus-visible{opacity:1}
+.info{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.info h3{margin:0;font-size:18px;font-weight:600}
+.info p{margin:0;font-size:14px;color:var(--muted);flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.price{font-size:18px;font-weight:600;color:var(--red)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .price{color:#f08a98}}
+.add{background:var(--red);color:#fff;border:0;border-radius:999px;padding:9px 18px;font:500 14px inherit;font-family:inherit;cursor:pointer;transition:.2s}
+.add:hover{background:var(--red-d);transform:scale(1.05)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
+.fly{position:fixed;width:46px;height:46px;border-radius:50%;background:center/cover var(--red);z-index:70;pointer-events:none;box-shadow:0 6px 16px rgba(0,0,0,.3);transition:transform .7s cubic-bezier(.6,-.2,.7,1),opacity .7s}
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.3s;z-index:40}
+.shade.open{opacity:1;pointer-events:auto}
+aside{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--card);z-index:50;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+aside.open{transform:none}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+.ch h3{margin:0;font-family:"Playfair Display",serif;font-size:22px}
+.x{background:none;border:0;font-size:28px;cursor:pointer;color:var(--ink)}
+.items{flex:1;overflow:auto;padding:6px 22px}
+.it{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.it .t{width:60px;height:60px;border-radius:10px;background:#d8c9b8 center/cover;flex:none}
+.it .n{flex:1;font-size:15px;font-weight:500}.it .n small{display:block;color:var(--muted);font-weight:400}
+.q{display:flex;align-items:center;gap:8px}
+.q button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.foot{padding:18px 22px;border-top:1px solid var(--line)}
+.tot{display:flex;justify-content:space-between;font-weight:600;font-size:19px;margin-bottom:14px}
+.buy{width:100%;background:var(--red);color:#fff;border:0;border-radius:999px;padding:14px;font:600 15px inherit;font-family:inherit;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:999px;opacity:0;transition:.3s;z-index:80;pointer-events:none;font-size:14px}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{background:var(--red-d);color:#f0d9d9;text-align:center;padding:34px 24px;font-size:14px}
+footer b{font-family:"Playfair Display",serif;font-size:22px;display:block;margin-bottom:6px;color:#fff}
+.sec{padding:72px 24px}.sec.alt{background:color-mix(in srgb,var(--card) 70%,var(--bg))}
+.wrap{max-width:1240px;margin:auto}.wrap.narrow{max-width:640px}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}.two p{margin:0 0 14px;max-width:62ch}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:center}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 8px}
+.stats b{display:block;font:700 28px "Playfair Display",serif;color:var(--red)}.stats span{font-size:13px;color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.box h3{margin:0 0 6px;font-size:17px}.box p{margin:0 0 10px;color:var(--muted);font-size:14.5px}
+.box a{color:var(--red);font-weight:600;font-size:14px;text-decoration:none}.box a:hover{text-decoration:underline}
+.box summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none}.box summary::-webkit-details-marker{display:none}
+.box summary::after{content:"+";float:right;color:var(--red);font-size:22px;line-height:1}.box details[open] summary::after{content:"−"}
+.box details p{margin:10px 0 0}.box .date{font-size:12.5px;color:var(--muted);margin-bottom:6px;display:block}
+.form{display:grid;gap:16px}.form label{display:grid;gap:6px;font-size:14px;font-weight:500}
+.form input,.form textarea{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:12px 14px;font:15px inherit;font-family:inherit}
+.muted{text-align:center;color:var(--muted);font-size:14px;margin:0}
+@media (max-width:760px){.two{grid-template-columns:1fr}.sec{padding:52px 20px}}
+[hidden]{display:none!important}
+.acts{display:flex;gap:10px;align-items:center;margin-left:auto}
+.cps{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-bottom:26px}
+.cp{display:flex;align-items:stretch;background:var(--card);border:2px dashed var(--red);border-radius:16px;overflow:hidden}
+.cv{display:flex;align-items:center;justify-content:center;min-width:84px;padding:10px;background:var(--red);color:#fff;font:700 18px "Playfair Display",Georgia,serif;text-align:center;line-height:1.1}
+.cb{flex:1;padding:10px 12px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.cb b{letter-spacing:1px;color:var(--red);font-size:15px}.cb span{font-size:14px;font-weight:600}.cb small{color:var(--muted);font-size:12px;line-height:1.35}
+.cp button{align-self:center;margin-right:10px;background:var(--red);color:#fff;border:0;border-radius:999px;padding:8px 12px;font:600 12.5px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.cp button:hover{background:var(--red-d)}
+.cpform{display:flex;gap:8px;margin-bottom:6px}
+.cpform input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:10px 14px;font:14px inherit;font-family:inherit;text-transform:uppercase;letter-spacing:.5px}
+.cpform input::placeholder{text-transform:none;letter-spacing:0}
+.cpform button{background:var(--ink);color:var(--card);border:0;border-radius:999px;padding:0 16px;font:600 14px inherit;font-family:inherit;cursor:pointer}
+.cpmsg{margin:0 0 10px;font-size:13px;min-height:1.2em}.cpmsg.ok{color:#2e8b57}.cpmsg.bad{color:#d33}
+.line{display:flex;justify-content:space-between;font-size:14.5px;margin-bottom:6px;color:var(--muted)}.line b{color:var(--red)}
+.cprm{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:12.5px inherit;font-family:inherit;padding:0 6px}
+.foot .tot{margin-top:8px}
+.cv{flex-direction:column;gap:4px}.cv span{font:600 11px "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:.5px}
+.stars{background:linear-gradient(90deg,#f5a623 var(--v),#d9cfc6 var(--v));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;letter-spacing:2px;font-size:15px;white-space:nowrap}
+.rate{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:var(--muted);font:13px inherit;font-family:inherit;cursor:pointer;text-align:left}
+.rate:hover span:last-child{color:var(--red);text-decoration:underline}
+.mbox.wide{width:min(540px,100%)}
+.rsum{display:flex;align-items:center;gap:10px;margin-bottom:14px;color:var(--muted);font-size:14px}
+.rsum .big{font:700 30px "Playfair Display",Georgia,serif;color:var(--ink)}
+.rlist{display:grid;gap:12px;max-height:240px;overflow:auto;margin-bottom:18px;padding-right:4px}
+.rv{background:var(--bg);border-radius:12px;padding:12px 14px}.rv p{margin:6px 0 0;font-size:14.5px}
+.rh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rh small{color:var(--muted);margin-left:auto}
+.pick{display:flex;gap:4px}
+.pick button{background:none;border:0;font-size:30px;line-height:1;color:#d9cfc6;cursor:pointer;transition:transform .15s}
+.pick button:hover{transform:scale(1.15)}.pick button.on{color:#f5a623}
+.logo{display:inline-flex;align-items:center;gap:8px}.logo svg{transition:transform .4s}.logo:hover svg{transform:rotate(-14deg) scale(1.12)}
+.perks{position:relative}.perks::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px;background:radial-gradient(circle at 10px 10px,var(--red-d) 10px,transparent 10.5px);background-size:20px 10px}
+.tag{transform:rotate(-5deg);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.fav{position:absolute;top:10px;right:10px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#b9a79d;font-size:18px;line-height:1;cursor:pointer;transition:transform .2s,color .2s}
+.fav:hover{transform:scale(1.12)}.fav.on{color:var(--red);animation:pop .4s}
+.bubbles{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.bubbles span{position:absolute;bottom:-40px;border-radius:50%;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-110vh) translateX(24px)}}
+.pt{position:fixed;z-index:75;pointer-events:none;animation:pt .8s ease-out forwards;font-weight:700}
+@keyframes pt{to{transform:translate(var(--dx),var(--dy)) scale(.4) rotate(40deg);opacity:0}}
+.mascot{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:35;cursor:pointer;animation:bob 3.2s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(0,0,0,.22))}
+.mascot:hover{animation-play-state:paused}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.eyes ellipse{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.say{position:absolute;left:62px;bottom:78px;background:var(--card);color:var(--ink);padding:9px 14px;border-radius:16px;font-size:13.5px;line-height:1.4;width:max-content;max-width:210px;box-shadow:0 8px 22px rgba(0,0,0,.22);animation:pop .4s}
+.say::after{content:"";position:absolute;left:-6px;bottom:10px;width:12px;height:12px;background:inherit;transform:rotate(45deg)}
+@media (max-width:760px){.mascot svg{width:56px;height:70px}.say{left:46px;bottom:60px}}
+@media (prefers-reduced-motion:reduce){.bubbles{display:none}}
+.skinbtn{width:36px;height:36px;border-radius:50%;border:2px solid #fff;background:conic-gradient(#d03e64,#ffd166,#397f53,#2a79ad,#7a59c9,#d03e64);cursor:pointer;flex:none;transition:transform .3s}
+.skinbtn:hover{transform:rotate(60deg) scale(1.08)}
+.skinpop{position:absolute;right:24px;top:100%;margin-top:6px;background:var(--card);color:var(--ink);border-radius:18px;padding:10px;box-shadow:0 14px 34px rgba(0,0,0,.28);display:grid;gap:4px;min-width:190px}
+.skinpop button{display:flex;align-items:center;gap:10px;border:0;background:transparent;color:inherit;padding:9px 12px;border-radius:12px;cursor:pointer;font:500 14.5px inherit;font-family:inherit;text-align:left}
+.skinpop button:hover,.skinpop button.on{background:var(--bg)}
+.skinpop i{width:20px;height:20px;border-radius:50%;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.skinpop button.on::after{content:"✓";margin-left:auto;color:var(--red)}
+@media (max-width:760px){.skinpop{right:16px}}
+:root[data-skin]{color-scheme:light}
+:root[data-skin="pink"]{--red:#d03e64;--red-d:#9f2a4a;--gold:#ffd166;--ink:#4a2a35;--bg:#fff1f4;--card:#fff;--line:#f8d3dd;--muted:#8e6a76}
+:root[data-skin="matcha"]{--red:#397f53;--red-d:#28603d;--gold:#f3d27a;--ink:#263a2d;--bg:#f2f9ee;--card:#fff;--line:#d5e8cd;--muted:#627a68}
+:root[data-skin="peach"]{--red:#c5532b;--red-d:#9a3d1a;--gold:#ffd9a0;--ink:#4a2f22;--bg:#fff6ee;--card:#fff;--line:#f6dcc7;--muted:#8a6a58}
+:root[data-skin="lavender"]{--red:#7a59c9;--red-d:#5a3da3;--gold:#ffd3ec;--ink:#35294f;--bg:#f6f2ff;--card:#fff;--line:#e0d7f7;--muted:#7a6c9a}
+:root[data-skin="sky"]{--red:#2a79ad;--red-d:#1d5a85;--gold:#ffe08a;--ink:#213a4a;--bg:#eff8fd;--card:#fff;--line:#cfe6f4;--muted:#5f7d90}
+:root[data-skin] h1,:root[data-skin] h2,:root[data-skin] .logo,:root[data-skin] .mbox h3,:root[data-skin] .ch h3,:root[data-skin] .stats b,:root[data-skin] footer b{font-family:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif}
+:root[data-skin] body{background-image:radial-gradient(color-mix(in srgb,var(--red) 14%,transparent) 1.5px,transparent 1.7px);background-size:22px 22px}
+:root[data-skin] .hero{background:var(--red-d)}
+:root[data-skin] .hero::after{background:linear-gradient(180deg,color-mix(in srgb,var(--red-d) 55%,transparent),transparent 45%,color-mix(in srgb,var(--red-d) 78%,transparent))}
+:root[data-skin] .card,:root[data-skin] .box,:root[data-skin] .stats div,:root[data-skin] .mbox{border-radius:24px}
+:root[data-skin] .card{border:2px solid var(--line);box-shadow:0 6px 0 var(--line)}
+:root[data-skin] .card:hover{box-shadow:0 12px 0 var(--line)}
+:root[data-skin] .price{color:var(--red)}
+:root[data-skin] .add:hover{animation:wig .5s}
+@keyframes wig{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.auth{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:8px 16px;font:500 14px inherit;font-family:inherit;cursor:pointer;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.auth:hover{background:rgba(255,255,255,.16)}
+.modal{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.55)}
+.mbox{position:relative;background:var(--card);color:var(--ink);border-radius:18px;padding:28px;width:min(420px,100%);max-height:92vh;overflow:auto}
+.mbox .x{position:absolute;top:10px;right:14px}
+.mbox h3{margin:0 0 14px;font:700 24px "Playfair Display",Georgia,serif}
+.mtabs{display:flex;gap:6px;margin-bottom:18px;background:var(--bg);padding:4px;border-radius:999px}
+.mtabs button{flex:1;border:0;background:transparent;color:var(--muted);padding:9px;border-radius:999px;cursor:pointer;font:500 14px inherit;font-family:inherit}
+.mtabs button.on{background:var(--red);color:#fff}
+.err{color:#d33;font-size:13.5px;margin:0;min-height:1em}
+.acc{display:grid;gap:6px}.acc p{margin:0;text-align:left}.acc .buy{margin-top:12px}
+body.sub header{background:var(--red-d);box-shadow:0 2px 16px rgba(0,0,0,.25)}
+body.sub main,body.sub .sec{padding-top:112px}
+body.sub [data-v]{min-height:75vh}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
+@media (max-width:640px){.bar{gap:12px;padding:12px 16px}.logo{font-size:20px}}
+</style>
+</head>
+<body>
+<header id="hd"><div class="bar">
+  <a class="logo" href="#home" style="color:#fff;text-decoration:none"><svg class="lg" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M6 8h12l-1.4 11a2 2 0 0 1-2 1.7H9.4a2 2 0 0 1-2-1.7z" fill="#fff"/><path d="M5 8c1-4 13-4 14 0z" fill="#ffd166"/><rect x="12.5" y=".5" width="2.2" height="8" rx="1.1" transform="rotate(14 13 4)" fill="#fff"/><circle cx="10" cy="15" r="1" fill="#7a1a2b"/><circle cx="14" cy="15" r="1" fill="#7a1a2b"/></svg>LENLUN</a>
+  <nav id="nav"><a href="#home">Trang chủ</a><a href="#about">Về chúng tôi</a><a href="#menu" class="on">Sản phẩm</a><a href="#stores">Cửa hàng</a><a href="#news">Tin tức</a><a href="#contact">Liên hệ</a></nav>
+  <div class="acts"><button class="skinbtn" id="skinBtn" aria-label="Chọn giao diện" aria-haspopup="true"></button><button class="auth" id="authBtn">Đăng nhập</button><button class="cartbtn" id="open" aria-label="Mở giỏ hàng">Giỏ hàng · <span id="cnt">0</span></button></div>
+</div><div class="skinpop" id="skinPop" hidden role="menu"></div></header>
+
+<section class="hero" data-v="home">
+  <div class="ph" id="heroPh"></div><div class="bubbles" id="bubbles" aria-hidden="true"></div>
+  <div class="in"><h1>Trà và cà phê pha mới, mỗi ly một câu chuyện</h1><p>Nguyên liệu chọn lọc, pha tại quầy, giao tận nơi trong 30 phút.</p><a class="cta" href="#menu">Xem thực đơn</a></div>
+  <button class="upl" data-hero="1">Tải ảnh banner</button>
+</section>
+<div class="perks" data-v="home"><div><span>Giao nhanh 30 phút</span><span>Miễn phí ship từ 150.000đ</span><span>Pha mới theo đơn</span><span>Hotline 0123456789</span></div></div>
+
+<section class="sec alt" data-v="home"><div class="wrap">
+  <div class="head"><h2>Mã giảm giá</h2><p>Bấm "Dùng ngay" để áp dụng vào giỏ hàng, hoặc tự nhập mã trong giỏ</p></div>
+  <div class="cps" id="cpHome"></div>
+</div></section>
+
+<section class="sec" data-v="home"><div class="wrap">
+  <div class="head"><h2>Khám phá LENLUN</h2><p>Chọn trang bạn muốn xem</p></div>
+  <div class="cols">
+    <div class="box"><h3>Sản phẩm</h3><p>Hơn 14 món trà, cà phê, đá xay và bánh, đặt online ngay.</p><a href="#menu">Xem thực đơn</a></div>
+    <div class="box"><h3>Cửa hàng</h3><p>Tìm quán gần bạn nhất cùng giờ mở cửa và chỉ đường.</p><a href="#stores">Tìm cửa hàng</a></div>
+    <div class="box"><h3>Tin tức</h3><p>Cập nhật ưu đãi và món mới mỗi tuần.</p><a href="#news">Đọc tin tức</a></div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="about" data-v="about"><div class="wrap">
+  <div class="head"><h2>Về chúng tôi</h2><p>Câu chuyện của LENLUN</p></div>
+  <div class="two"><div><p>LENLUN bắt đầu từ một quầy nhỏ ở Biên Hòa với một mong muốn đơn giản: mang đến ly trà và cà phê ngon, pha mới ngay khi bạn gọi.</p><p>Chúng tôi chọn hạt cà phê và lá trà từ các vùng trồng trong nước, pha chế theo công thức riêng và phục vụ trong không gian thoải mái để bạn ngồi lại trò chuyện.</p></div>
+  <div class="stats"><div><b>12+</b><span>Cửa hàng</span></div><div><b>40+</b><span>Món trong thực đơn</span></div><div><b>5 năm</b><span>Phục vụ khách hàng</span></div></div></div>
+</div></section>
+
+<main id="menu" data-v="menu">
+  <div class="head"><h2>Thực đơn của chúng tôi</h2><p>Chọn món bạn thích và thêm vào giỏ hàng.</p></div>
+  <div class="cps" id="cpMenu"></div>
+  <div class="tools"><div class="tabs" id="tabs"></div><input class="search" id="q" type="search" placeholder="Tìm món…" aria-label="Tìm món"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<section class="sec alt" id="stores" data-v="stores"><div class="wrap">
+  <div class="head"><h2>Hệ thống cửa hàng</h2><p>Ghé quán gần bạn nhất (địa chỉ mẫu)</p></div>
+  <div class="cols" id="storeList"></div>
+</div></section>
+
+<section class="sec" id="news" data-v="news"><div class="wrap">
+  <div class="head"><h2>Tin tức & ưu đãi</h2><p>Bấm vào tiêu đề để xem nội dung</p></div>
+  <div class="cols" id="newsList"></div>
+</div></section>
+
+<section class="sec alt" id="contact" data-v="contact"><div class="wrap narrow">
+  <div class="head"><h2>Liên hệ</h2><p>Gửi lời nhắn, chúng tôi sẽ gọi lại cho bạn trong ngày</p></div>
+  <form class="form" id="cform">
+    <label>Họ và tên<input name="n" required autocomplete="name"></label>
+    <label>Số điện thoại<input name="p" type="tel" required autocomplete="tel"></label>
+    <label>Nội dung<textarea name="m" rows="4" required></textarea></label>
+    <button class="buy" type="submit">Gửi liên hệ</button>
+    <p class="muted">Hotline: 0123456789 · Email: lienhe@lenlun.example</p>
+  </form>
+</div></section>
+
+<footer><b>LENLUN</b>© 2026 Website mẫu · Biên Hòa, Đồng Nai · Hotline 0123456789<br>Cảm ơn bạn đã ghé LENLUN ♥</footer>
+
+<input type="file" id="file" accept="image/*" hidden>
+<div class="shade" id="shade"></div>
+<aside id="cart" aria-label="Giỏ hàng">
+  <div class="ch"><h3>Giỏ hàng</h3><button class="x" id="close" aria-label="Đóng">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="foot">
+    <form class="cpform" id="cpForm"><input id="cpIn" placeholder="Nhập mã giảm giá" aria-label="Mã giảm giá" autocomplete="off" maxlength="20"><button type="submit">Áp dụng</button></form>
+    <p class="cpmsg" id="cpMsg" role="status"></p>
+    <div class="line"><span>Tạm tính</span><span id="sub">0đ</span></div>
+    <div class="line" id="rowDisc" hidden><span>Mã <b id="cpTag"></b><button type="button" class="cprm" id="cpRm">Gỡ</button></span><span id="disc">0đ</span></div>
+    <div class="line"><span>Phí giao hàng</span><span id="ship">0đ</span></div>
+    <div class="tot"><span>Tổng cộng</span><span id="total">0đ</span></div><button class="buy" id="buy">Đặt hàng</button></div>
+</aside>
+<div class="modal" id="rmodal" hidden role="dialog" aria-modal="true" aria-labelledby="rt">
+  <div class="mbox wide">
+    <button class="x" id="rx" aria-label="Đóng">×</button>
+    <h3 id="rt">Đánh giá</h3>
+    <div class="rsum" id="rsum"></div>
+    <div class="rlist" id="rlist"></div>
+    <form class="form" id="rform">
+      <b>Viết đánh giá của bạn</b>
+      <div class="pick" id="pick" role="radiogroup" aria-label="Chọn số sao"></div>
+      <label>Tên hiển thị<input name="n" required maxlength="30" autocomplete="name"></label>
+      <label>Nhận xét<textarea name="t" rows="3" required maxlength="400" placeholder="Món này thế nào? Vị, độ ngọt, đóng gói…"></textarea></label>
+      <p class="err" role="alert"></p>
+      <button class="buy" type="submit">Gửi đánh giá</button>
+    </form>
+  </div>
+</div>
+<div class="mascot" id="mascot" role="button" tabindex="0" aria-label="Bạn nhỏ Lun, bấm để trò chuyện">
+<div class="say" id="say" hidden role="status"></div>
+<svg viewBox="0 0 100 124" width="74" height="92" aria-hidden="true">
+<rect x="60" y="0" width="8" height="38" rx="4" transform="rotate(10 64 19)" style="fill:var(--red)"/>
+<path d="M20 40Q50 12 80 40Z" fill="#fff" style="stroke:var(--red-d)" stroke-width="3" stroke-linejoin="round"/>
+<rect x="14" y="38" width="72" height="9" rx="4.5" style="fill:var(--red)"/>
+<path d="M19 47H81L73 106Q72 116 62 116H38Q28 116 27 106Z" fill="#fff8f0" style="stroke:var(--red-d)" stroke-width="3" stroke-linejoin="round"/>
+<path d="M24 80H76L73 106Q72 116 62 116H38Q28 116 27 106Z" style="fill:var(--red);opacity:.28"/>
+<circle cx="37" cy="106" r="5" style="fill:var(--red-d)"/><circle cx="50" cy="109" r="5" style="fill:var(--red-d)"/><circle cx="63" cy="106" r="5" style="fill:var(--red-d)"/>
+<g class="eyes"><ellipse cx="40" cy="68" rx="3.6" ry="4.6" fill="#3a2420"/><ellipse cx="60" cy="68" rx="3.6" ry="4.6" fill="#3a2420"/></g>
+<circle cx="32" cy="77" r="5" fill="#ff9db1" opacity=".7"/><circle cx="68" cy="77" r="5" fill="#ff9db1" opacity=".7"/>
+<path d="M45 76Q50 83 55 76" fill="none" stroke="#3a2420" stroke-width="2.6" stroke-linecap="round"/>
+</svg></div>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="mbox">
+    <button class="x" id="mx" aria-label="Đóng">×</button>
+    <h3 id="mt">Đăng nhập</h3>
+    <div class="mtabs" id="mtabs"><button type="button" data-m="login">Đăng nhập</button><button type="button" data-m="reg">Đăng ký</button></div>
+    <form class="form" id="fLogin">
+      <label>Email<input name="e" type="email" required autocomplete="email"></label>
+      <label>Mật khẩu<input name="p" type="password" required autocomplete="current-password"></label>
+      <p class="err" role="alert"></p>
+      <button class="buy" type="submit">Đăng nhập</button>
+    </form>
+    <form class="form" id="fReg">
+      <label>Họ và tên<input name="n" required autocomplete="name"></label>
+      <label>Email<input name="e" type="email" required autocomplete="email"></label>
+      <label>Số điện thoại<input name="t" type="tel" required autocomplete="tel"></label>
+      <label>Mật khẩu (từ 6 ký tự)<input name="p" type="password" minlength="6" required autocomplete="new-password"></label>
+      <label>Nhập lại mật khẩu<input name="p2" type="password" minlength="6" required autocomplete="new-password"></label>
+      <p class="err" role="alert"></p>
+      <button class="buy" type="submit">Tạo tài khoản</button>
+    </form>
+    <div class="acc" id="acc">
+      <p><b id="aName"></b></p><p class="muted" id="aMail"></p><p class="muted" id="aTel"></p>
+      <button class="buy" type="button" id="logout">Đăng xuất</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* Ảnh món: đặt file vào thư mục images/ (img: "images/ten-file.jpg") hoặc bấm "Tải ảnh" trên từng món để chọn ảnh từ máy. */
+const P=[
+{id:1,n:"Trà sen vàng",c:"Trà",p:25000,tag:"Bán chạy",d:"Trà ô long thơm nhẹ, hạt sen bùi, củ năng giòn.",img:"images/tra-sen-vang.jpg"},
+{id:2,n:"Trà thạch đào",c:"Trà",p:28000,d:"Trà đen với đào miếng và thạch đào mát lạnh.",img:"images/tra-thach-dao.jpg"},
+{id:3,n:"Trà thanh nhiệt",c:"Trà",p:22000,d:"Trà xanh thanh mát, vị dịu, hậu ngọt.",img:"images/tra-thanh-nhiet.jpg"},
+{id:4,n:"Trà vải hoa hồng",c:"Trà",p:27000,tag:"Mới",d:"Trà thơm hương hoa hồng cùng vải thiều ngọt.",img:"images/tra-vai.jpg"},
+{id:5,n:"Cà phê phin sữa đá",c:"Cà phê",p:22000,tag:"Bán chạy",d:"Cà phê phin truyền thống, đậm đà, sữa đặc béo ngọt.",img:"images/ca-phe-phin.jpg"},
+{id:6,n:"Cà phê đen đá",c:"Cà phê",p:20000,d:"Vị đắng nguyên bản, hậu ngọt, tỉnh táo cả ngày.",img:"images/ca-phe-den.jpg"},
+{id:7,n:"Bạc xỉu",c:"Cà phê",p:24000,d:"Nhiều sữa, ít cà phê, ngọt ngào dễ uống.",img:"images/bac-xiu.jpg"},
+{id:8,n:"Cà phê muối",c:"Cà phê",p:26000,tag:"Mới",d:"Lớp kem muối béo mặn trên nền cà phê đậm.",img:"images/ca-phe-muoi.jpg"},
+{id:9,n:"Freeze trà xanh",c:"Đá xay",p:30000,d:"Trà xanh xay mịn với kem tươi phủ trên.",img:"images/freeze-tra-xanh.jpg"},
+{id:10,n:"Freeze cookies & cream",c:"Đá xay",p:30000,d:"Bánh quy nghiền, sữa tươi, đá xay mát lạnh.",img:"images/freeze-cookies.jpg"},
+{id:11,n:"Freeze caramel",c:"Đá xay",p:29000,d:"Caramel thơm lừng cùng cà phê và kem whipping.",img:"images/freeze-caramel.jpg"},
+{id:12,n:"Bánh mì que",c:"Bánh",p:20000,d:"Giòn nóng, nhân pate thơm, ăn kèm đồ uống.",img:"images/banh-mi-que.jpg"},
+{id:13,n:"Bánh tiramisu",c:"Bánh",p:28000,d:"Mềm mịn, vị cà phê và cacao nhẹ nhàng.",img:"images/tiramisu.jpg"},
+{id:14,n:"Bánh croissant",c:"Bánh",p:25000,d:"Nhiều lớp bơ thơm, giòn rụm bên ngoài.",img:"images/croissant.jpg"}
+];
+const HERO="images/hero.jpg";
+const cats=["Tất cả","Trà","Cà phê","Đá xay","Bánh"];
+let cat="Tất cả",kw="",cart={},photos={},target=null;
+const $=s=>document.querySelector(s);
+const vnd=n=>n.toLocaleString("vi-VN")+"đ";
+try{photos=JSON.parse(localStorage.getItem("photos")||"{}")}catch(e){photos={}}
+const src=id=>photos["p"+id]||P.find(p=>p.id==id).img;
+function heroPh(){const u=photos.hero||HERO;$("#heroPh").style.backgroundImage=`url("${u}")`}
+function tabs(){$("#tabs").innerHTML=cats.map(c=>`<button class="tab ${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("")}
+function grid(){
+  const l=P.filter(x=>(cat==="Tất cả"||x.c===cat)&&x.n.toLowerCase().includes(kw));
+  $("#grid").innerHTML=l.length?l.map(x=>`<article class="card"><div class="pic" id="pic${x.id}">${x.tag?`<span class="tag">${x.tag}</span>`:""}<img alt="${x.n}" src="${src(x.id)}" loading="lazy" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><button class="fav ${favs.includes(x.id)?"on":""}" data-f="${x.id}" aria-pressed="${favs.includes(x.id)}" aria-label="Yêu thích ${x.n}">♥</button><button class="up" data-up="${x.id}">Tải ảnh</button></div><div class="info"><h3>${x.n}</h3>${rate(x.id)}<p>${x.d}</p><div class="row"><span class="price">${vnd(x.p)}</span><button class="add" data-id="${x.id}">Thêm vào giỏ</button></div></div></article>`).join(""):`<div class="empty">Không tìm thấy món phù hợp. Hãy thử từ khóa khác.</div>`;
+  const io=new IntersectionObserver((es)=>es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add("in"),(i%4)*80);io.unobserve(e.target)}}),{threshold:.08});
+  document.querySelectorAll(".card").forEach(c=>io.observe(c));
+}
+function renderCart(){
+  const ids=Object.keys(cart);let t=0,n=0;
+  $("#items").innerHTML=ids.length?ids.map(id=>{const x=P.find(p=>p.id==id),q=cart[id];t+=x.p*q;n+=q;return `<div class="it"><div class="t" style="background-image:url('${src(id)}')"></div><div class="n">${x.n}<small>${vnd(x.p)}</small></div><div class="q"><button data-d="-1" data-id="${id}" aria-label="Giảm">−</button><b>${q}</b><button data-d="1" data-id="${id}" aria-label="Tăng">+</button></div></div>`}).join(""):`<p class="empty">Giỏ hàng đang trống. Chọn một món để bắt đầu.</p>`;
+  $("#cnt").textContent=n;pricing(t);
+}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("show"),1800)}
+function panel(o){$("#cart").classList.toggle("open",o);$("#shade").classList.toggle("open",o)}
+function fly(btn,id){
+  const pic=document.querySelector("#pic"+id+" img"),a=btn.getBoundingClientRect(),b=$("#open").getBoundingClientRect();
+  const f=document.createElement("div");f.className="fly";if(pic)f.style.backgroundImage=`url("${pic.src}")`;
+  f.style.left=a.left+a.width/2-23+"px";f.style.top=a.top+"px";document.body.appendChild(f);
+  requestAnimationFrame(()=>{f.style.transform=`translate(${b.left+b.width/2-a.left-a.width/2}px,${b.top-a.top}px) scale(.3)`;f.style.opacity=".2"});
+  setTimeout(()=>{f.remove();const c=$("#open");c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop")},700);
+}
+function shrink(file,max,cb){
+  const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.82))};im.src=r.result};r.readAsDataURL(file);
+}
+document.addEventListener("click",e=>{
+  const t=e.target;
+  if(t.dataset.c){cat=t.dataset.c;tabs();grid()}
+  if(t.classList.contains("add")){const id=t.dataset.id;cart[id]=(cart[id]||0)+1;fly(t,id);setTimeout(renderCart,650);toast("Đã thêm "+P.find(p=>p.id==id).n)}
+  if(t.dataset.d){const id=t.dataset.id;cart[id]+=+t.dataset.d;if(cart[id]<=0)delete cart[id];renderCart()}
+  if(t.dataset.up){target="p"+t.dataset.up;$("#file").click()}
+  if(t.dataset.hero){target="hero";$("#file").click()}
+});
+$("#file").onchange=e=>{const f=e.target.files[0];if(!f||!target)return;const k=target;shrink(f,k==="hero"?1600:700,u=>{photos[k]=u;try{localStorage.setItem("photos",JSON.stringify(photos))}catch(x){toast("Ảnh hiển thị tạm thời, chưa lưu được")}heroPh();grid();renderCart()});e.target.value=""};
+$("#q").addEventListener("input",e=>{kw=e.target.value.trim().toLowerCase();grid()});
+$("#open").onclick=()=>panel(true);$("#close").onclick=()=>panel(false);$("#shade").onclick=()=>panel(false);
+$("#buy").onclick=()=>{if(!Object.keys(cart).length){toast("Giỏ hàng đang trống");return}if(!me){panel(false);openAuth("login");toast("Vui lòng đăng nhập để đặt hàng");return}cart={};renderCart();panel(false);toast("Đặt hàng thành công. Cảm ơn bạn!")};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")panel(false)});
+addEventListener("scroll",()=>$("#hd").classList.toggle("solid",scrollY>60),{passive:true});
+const S=[["LENLUN Hoàng Văn Bổn","Số 12 Hoàng Văn Bổn, Biên Hòa","7:00 – 22:00"],["LENLUN Phạm Văn Thuận","Số 88 Phạm Văn Thuận, Biên Hòa","7:00 – 22:00"],["LENLUN Võ Thị Sáu","Số 35 Võ Thị Sáu, Biên Hòa","6:30 – 23:00"]];
+$("#storeList").innerHTML=S.map(s=>`<div class="box"><h3>${s[0]}</h3><p>${s[1]}<br>Giờ mở cửa: ${s[2]}</p><a href="https://www.google.com/maps/search/${encodeURIComponent(s[1])}" target="_blank" rel="noopener">Chỉ đường</a></div>`).join("");
+const N=[["Mua 1 tặng 1 mỗi thứ Sáu","28/11/2026","Mỗi thứ Sáu, mua một ly trà bất kỳ size L và nhận thêm một ly cùng loại. Áp dụng tại tất cả cửa hàng và khi đặt online."],["Ra mắt trà vải hoa hồng","20/11/2026","Món mới kết hợp trà thơm, vải thiều và hương hoa hồng nhẹ, bán từ hôm nay với giá 27.000đ."],["Giao hàng miễn phí từ 150.000đ","10/11/2026","Đơn từ 150.000đ trong bán kính 5 km được miễn phí giao hàng, thời gian nhận hàng khoảng 30 phút."]];
+$("#newsList").innerHTML=N.map(n=>`<div class="box"><span class="date">${n[1]}</span><details><summary>${n[0]}</summary><p>${n[2]}</p></details></div>`).join("");
+$("#cform").addEventListener("submit",e=>{e.preventDefault();e.target.reset();toast("Đã gửi liên hệ. Chúng tôi sẽ gọi lại cho bạn sớm.")});
+const links=[...document.querySelectorAll("#nav a")],V=["home","about","menu","stores","news","contact"];
+function route(){
+  let h=location.hash.slice(1);if(!V.includes(h))h="home";
+  document.querySelectorAll("[data-v]").forEach(e=>e.hidden=e.dataset.v!==h);
+  document.body.classList.toggle("sub",h!=="home");
+  links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+h));
+  const t=links.find(a=>a.getAttribute("href")==="#"+h);document.title=(h==="home"?"LENLUN – Cà phê & Trà":t.textContent+" – LENLUN");
+  scrollTo(0,0);
+}
+addEventListener("hashchange",route);
+/* Đăng ký / đăng nhập (bản demo: lưu trong trình duyệt, không có máy chủ) */
+let users={},me=null;
+try{users=JSON.parse(localStorage.getItem("users")||"{}");me=localStorage.getItem("me")}catch(e){}
+if(me&&!users[me])me=null;
+function saveAuth(){try{localStorage.setItem("users",JSON.stringify(users));me?localStorage.setItem("me",me):localStorage.removeItem("me")}catch(e){}}
+async function hp(e,p){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(e+":"+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function authUI(){const u=me&&users[me];$("#authBtn").textContent=u?u.name.split(" ").pop():"Đăng nhập";$("#authBtn").title=u?"Tài khoản của tôi":""}
+function openAuth(m){
+  const acc=m==="acc";
+  $("#fLogin").hidden=m!=="login";$("#fReg").hidden=m!=="reg";$("#acc").hidden=!acc;$("#mtabs").hidden=acc;
+  $("#mt").textContent=acc?"Tài khoản của tôi":(m==="reg"?"Tạo tài khoản":"Chào mừng trở lại");
+  document.querySelectorAll("#mtabs button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));
+  document.querySelectorAll(".err").forEach(p=>p.textContent="");
+  if(acc){const u=users[me];$("#aName").textContent=u.name;$("#aMail").textContent=me;$("#aTel").textContent=u.tel}
+  $("#modal").hidden=false;
+  const f=$("#modal").querySelector("form:not([hidden]) input");if(f)f.focus();
+}
+function closeAuth(){$("#modal").hidden=true}
+$("#authBtn").onclick=()=>openAuth(me?"acc":"login");
+$("#mx").onclick=closeAuth;
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeAuth()});
+$("#mtabs").addEventListener("click",e=>{if(e.target.dataset.m)openAuth(e.target.dataset.m)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAuth()});
+$("#fReg").addEventListener("submit",async e=>{
+  e.preventDefault();const f=e.target,er=f.querySelector(".err"),em=f.e.value.trim().toLowerCase();
+  if(f.p.value!==f.p2.value){er.textContent="Mật khẩu nhập lại không khớp.";return}
+  if(users[em]){er.textContent="Email này đã đăng ký. Hãy đăng nhập.";return}
+  try{users[em]={name:f.n.value.trim(),tel:f.t.value.trim(),h:await hp(em,f.p.value)}}catch(x){er.textContent="Trình duyệt không hỗ trợ tạo tài khoản ở đây.";return}
+  me=em;saveAuth();authUI();f.reset();closeAuth();toast("Đăng ký thành công. Chào mừng "+users[em].name+"!");
+});
+$("#fLogin").addEventListener("submit",async e=>{
+  e.preventDefault();const f=e.target,er=f.querySelector(".err"),em=f.e.value.trim().toLowerCase(),u=users[em];
+  let h="";try{h=await hp(em,f.p.value)}catch(x){}
+  if(!u||u.h!==h){er.textContent="Email hoặc mật khẩu không đúng.";return}
+  me=em;saveAuth();authUI();f.reset();closeAuth();toast("Xin chào, "+u.name+"!");
+});
+$("#logout").onclick=()=>{me=null;saveAuth();authUI();closeAuth();toast("Đã đăng xuất")};
+const SK=[["classic","Cổ điển","#9e1b2f"],["pink","Dâu sữa","#d03e64"],["matcha","Matcha","#397f53"],["peach","Đào kem","#c5532b"],["lavender","Oải hương","#7a59c9"],["sky","Trời xanh","#2a79ad"]];
+let skin="classic";try{skin=localStorage.getItem("skin")||"classic"}catch(e){}
+function applySkin(k){
+  skin=SK.some(s=>s[0]===k)?k:"classic";
+  skin==="classic"?document.documentElement.removeAttribute("data-skin"):document.documentElement.setAttribute("data-skin",skin);
+  try{localStorage.setItem("skin",skin)}catch(e){}
+  $("#skinPop").innerHTML=SK.map(s=>`<button role="menuitem" data-k="${s[0]}" class="${s[0]===skin?"on":""}"><i style="background:${s[2]}"></i>${s[1]}</button>`).join("");
+}
+$("#skinBtn").onclick=e=>{e.stopPropagation();$("#skinPop").hidden=!$("#skinPop").hidden};
+$("#skinPop").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b){applySkin(b.dataset.k);$("#skinPop").hidden=true;toast("Đã đổi giao diện: "+SK.find(s=>s[0]===skin)[1])}});
+document.addEventListener("click",e=>{if(!e.target.closest("#skinPop")&&e.target.id!=="skinBtn")$("#skinPop").hidden=true});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#skinPop").hidden=true});
+applySkin(skin);
+let favs=[];try{favs=JSON.parse(localStorage.getItem("favs")||"[]")}catch(e){}
+const TALK=["Chào bạn! Hôm nay uống gì nè?","Trà đào hôm nay ngon lắm đó!","Mình là Lun, bạn nhỏ của LENLUN ♥","Nhớ uống nước đều đặn nha!","Thêm một ly cho vui nhé?"],ADD=["Ngon nha! ♥","Chọn hay ghê!","Thêm bánh nữa không nè?"],SKS=["Màu mới xinh ghê!","Mình thích màu này!"];
+function say(a){const el=$("#say");el.textContent=a[Math.floor(Math.random()*a.length)];el.hidden=false;el.style.animation="none";void el.offsetWidth;el.style.animation="";clearTimeout(say.h);say.h=setTimeout(()=>{el.hidden=true},3400)}
+function burst(x,y){for(let i=0;i<9;i++){const s=document.createElement("span"),a=Math.PI*2*i/9,d=34+Math.random()*30;s.className="pt";s.textContent=i%2?"♥":"★";s.style.cssText=`left:${x}px;top:${y}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-20}px;color:${i%3?"var(--red)":"#ffb703"};font-size:${12+Math.random()*10}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),800)}}
+$("#mascot").onclick=()=>say(TALK);
+$("#mascot").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();say(TALK)}});
+document.addEventListener("click",e=>{
+  const t=e.target;
+  if(t.classList&&t.classList.contains("add")){const r=t.getBoundingClientRect();burst(r.left+r.width/2,r.top);say(ADD)}
+  const f=t.closest&&t.closest("[data-f]");
+  if(f){const id=+f.dataset.f,i=favs.indexOf(id);i<0?favs.push(id):favs.splice(i,1);f.classList.toggle("on",i<0);f.setAttribute("aria-pressed",String(i<0));try{localStorage.setItem("favs",JSON.stringify(favs))}catch(x){}if(i<0){burst(e.clientX,e.clientY);say(["Mình cũng thích món này! ♥"])}}
+  if(t.closest&&t.closest("#skinPop [data-k]"))say(SKS);
+});
+const bb=$("#bubbles");for(let i=0;i<16;i++){const s=document.createElement("span"),z=8+Math.random()*26;s.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${8+Math.random()*10}s;animation-delay:${-Math.random()*12}s`;bb.appendChild(s)}
+setTimeout(()=>say(["Chào bạn! Hôm nay uống gì nè? ♥"]),2500);
+/* Mã giảm giá */
+const FREE=150000,SHIP=15000;
+const BEAR=`<svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="#c98b52"/><circle cx="31" cy="9" r="6" fill="#c98b52"/><circle cx="9" cy="9" r="3" fill="#f2c9a0"/><circle cx="31" cy="9" r="3" fill="#f2c9a0"/><circle cx="20" cy="22" r="15" fill="#e0a468"/><ellipse cx="20" cy="27" rx="7" ry="5.5" fill="#f7dcb8"/><circle cx="14" cy="19" r="2" fill="#3a2420"/><circle cx="26" cy="19" r="2" fill="#3a2420"/><ellipse cx="20" cy="25" rx="2.5" ry="1.8" fill="#3a2420"/></svg>`;
+const CP=[
+{code:"LENLUN10",title:"Giảm 10%",note:"Đơn từ 50.000đ, giảm tối đa 20.000đ",type:"pct",v:10,max:20000,min:50000,tag:"-10%"},
+{code:"GIAM5K",title:"Giảm 5.000đ",note:"Đơn từ 40.000đ",type:"amt",v:5000,min:40000,tag:"-5K"},
+{code:"FREESHIP",title:"Miễn phí giao hàng",note:"Đơn từ 60.000đ",type:"ship",min:60000,tag:"FREE SHIP"},
+{code:"GAUBONG",title:"Tặng gấu bông",note:"Đơn từ 120.000đ, tặng kèm 1 gấu bông",type:"gift",min:120000,tag:BEAR+"<span>TẶNG GẤU</span>"}
+];
+let coupon=null;
+const cartSub=()=>Object.keys(cart).reduce((s,id)=>s+P.find(x=>x.id==id).p*cart[id],0);
+function cpMsg(t,ok){const m=$("#cpMsg");m.textContent=t;m.className="cpmsg "+(ok?"ok":"bad")}
+function pricing(sub){
+  let disc=0,ship=sub>0&&sub<FREE?SHIP:0,c=CP.find(x=>x.code===coupon);
+  if(sub===0&&coupon){coupon=null;c=null;$("#cpIn").value="";cpMsg("",1)}
+  if(c){
+    if(sub<c.min){coupon=null;$("#cpIn").value="";cpMsg("Mã "+c.code+" cần đơn từ "+vnd(c.min)+" nên đã được gỡ.",0);c=null}
+    else if(c.type==="pct")disc=Math.min(Math.round(sub*c.v/100),c.max);
+    else if(c.type==="amt")disc=Math.min(c.v,sub);
+    else if(c.type==="ship")ship=0;
+  }
+  $("#sub").textContent=vnd(sub);
+  $("#rowDisc").hidden=!c;
+  if(c){$("#cpTag").textContent=c.code;$("#disc").textContent=disc?"-"+vnd(disc):(c.type==="gift"?"Tặng gấu bông":"Miễn phí ship");if(c.type==="gift")$("#items").insertAdjacentHTML("beforeend",`<div class="it"><div class="t" style="display:grid;place-items:center;background:#fff3e2">${BEAR}</div><div class="n">Gấu bông (quà tặng)<small>Miễn phí</small></div><b>x1</b></div>`)}
+  $("#ship").textContent=sub>0&&ship===0?"Miễn phí":vnd(ship);
+  $("#total").textContent=vnd(Math.max(0,sub-disc+ship));
+}
+function applyCode(raw){
+  const code=raw.trim().toUpperCase(),c=CP.find(x=>x.code===code),sub=cartSub();
+  if(!code){cpMsg("Vui lòng nhập mã giảm giá.",0);return}
+  if(!c){cpMsg("Mã không tồn tại hoặc đã hết hạn.",0);return}
+  if(sub<c.min){cpMsg("Mã "+code+" áp dụng cho đơn từ "+vnd(c.min)+". Hãy thêm món nhé.",0);return}
+  coupon=code;cpMsg("Đã áp dụng mã "+code+": "+c.title,1);renderCart();say(["Tiết kiệm được rồi nè! ♥"]);
+}
+function renderCps(){
+  const h=CP.map(c=>`<div class="cp"><div class="cv">${c.tag}</div><div class="cb"><b>${c.code}</b><span>${c.title}</span><small>${c.note}</small></div><button type="button" data-cp="${c.code}">Dùng ngay</button></div>`).join("");
+  ["#cpHome","#cpMenu"].forEach(s=>{const e=$(s);if(e)e.innerHTML=h});
+}
+$("#cpForm").addEventListener("submit",e=>{e.preventDefault();applyCode($("#cpIn").value)});
+$("#cpRm").onclick=()=>{coupon=null;$("#cpIn").value="";cpMsg("Đã gỡ mã giảm giá.",1);renderCart()};
+document.addEventListener("click",e=>{
+  const b=e.target.closest&&e.target.closest("[data-cp]");if(!b)return;
+  $("#cpIn").value=b.dataset.cp;panel(true);
+  if(!cartSub()){cpMsg("Thêm món vào giỏ rồi bấm Áp dụng nhé.",0);return}
+  applyCode(b.dataset.cp);
+});
+renderCps();
+/* Đánh giá & bình luận (bản demo: lưu trong trình duyệt) */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SEED={1:[{n:"Minh Anh",s:5,t:"Trà thơm, hạt sen bùi, uống rất dịu. Sẽ ghé lại!",d:"2026-11-10"},{n:"Quốc Bảo",s:4,t:"Ngon nhưng hơi ngọt với mình, lần sau mình giảm đường.",d:"2026-11-16"}],5:[{n:"Thu Hà",s:5,t:"Cà phê phin đậm vị, đúng kiểu truyền thống.",d:"2026-11-12"}],8:[{n:"Gia Huy",s:5,t:"Lớp kem muối béo mặn rất cuốn, giá quá hợp lý.",d:"2026-11-20"},{n:"Ngọc Lan",s:4,t:"Ngon, giao nhanh hơn dự kiến.",d:"2026-11-22"}],13:[{n:"Thảo Vy",s:5,t:"Tiramisu mềm mịn, ăn kèm cà phê là chuẩn.",d:"2026-11-18"}]};
+let revs=null;try{revs=JSON.parse(localStorage.getItem("reviews")||"null")}catch(e){}
+if(!revs)revs=JSON.parse(JSON.stringify(SEED));
+let rid=null,rstar=0;
+function rate(id){const a=revs[id]||[],avg=a.length?a.reduce((s,r)=>s+r.s,0)/a.length:0;return `<button class="rate" data-r="${id}" aria-label="Xem và viết đánh giá"><span class="stars" style="--v:${avg/5*100}%">★★★★★</span><span>${a.length?avg.toFixed(1)+" ("+a.length+")":"Chưa có đánh giá"}</span></button>`}
+function drawPick(){$("#pick").innerHTML=[1,2,3,4,5].map(n=>`<button type="button" role="radio" aria-checked="${rstar===n}" aria-label="${n} sao" data-s="${n}" class="${n<=rstar?"on":""}">★</button>`).join("")}
+function renderRev(){
+  const a=revs[rid]||[],avg=a.length?a.reduce((s,r)=>s+r.s,0)/a.length:0;
+  $("#rsum").innerHTML=a.length?`<span class="big">${avg.toFixed(1)}</span><span class="stars" style="--v:${avg/5*100}%">★★★★★</span><span>${a.length} đánh giá</span>`:"<span>Chưa có đánh giá nào. Hãy là người đầu tiên!</span>";
+  $("#rlist").innerHTML=a.slice().reverse().map(r=>`<div class="rv"><div class="rh"><b>${esc(r.n)}</b><span class="stars" style="--v:${r.s*20}%">★★★★★</span><small>${esc(r.d.split("-").reverse().join("/"))}</small></div><p>${esc(r.t)}</p></div>`).join("");
+}
+function openRev(id){
+  rid=id;rstar=0;const f=$("#rform");f.reset();f.querySelector(".err").textContent="";
+  if(me&&users[me])f.n.value=users[me].name;
+  $("#rt").textContent="Đánh giá: "+P.find(x=>x.id==id).n;renderRev();drawPick();$("#rmodal").hidden=false;
+}
+function closeRev(){$("#rmodal").hidden=true}
+document.addEventListener("click",e=>{
+  const t=e.target,b=t.closest&&t.closest("[data-r]"),s=t.closest&&t.closest("#pick [data-s]");
+  if(b)openRev(+b.dataset.r);
+  if(s){rstar=+s.dataset.s;drawPick()}
+  if(t.id==="rmodal")closeRev();
+});
+$("#rx").onclick=closeRev;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeRev()});
+$("#rform").addEventListener("submit",e=>{
+  e.preventDefault();const f=e.target,er=f.querySelector(".err");
+  if(!rstar){er.textContent="Vui lòng chọn số sao.";return}
+  (revs[rid]=revs[rid]||[]).push({n:f.n.value.trim(),s:rstar,t:f.t.value.trim(),d:new Date().toISOString().slice(0,10)});
+  try{localStorage.setItem("reviews",JSON.stringify(revs))}catch(x){}
+  f.t.value="";rstar=0;drawPick();er.textContent="";renderRev();grid();
+  toast("Cảm ơn bạn đã đánh giá!");say(["Cảm ơn bạn nhiều nha! ♥"]);
+});
+authUI();
+tabs();heroPh();grid();renderCart();route();
+</script>
+</body>
+</html>
